@@ -22,6 +22,20 @@ The RTL matched the NumPy reference at every stage for 380 inputs, including 20 
 
 [Simulation waveform](screenshots/simulation_waveform.png) · [Testbench output](screenshots/testbench_results.png) · [Synthesis check](reports/synthesis.txt)
 
+## Vivado synthesis results
+
+A separate Vivado 2022.2 run targeting the XC7Z020 used **zero DSP blocks**. The EDGE Artix-7 demonstration used a virtual board.
+
+| Parameter | Result |
+| --- | ---: |
+| LUTs | 4,732 |
+| Flip-flops | 3,302 |
+| DSP blocks | 0 |
+| Block RAM | 0 |
+| Clock constraint | 90 MHz |
+| Worst negative slack | +0.272 ns |
+| Estimated power | 141 mW |
+
 ## Virtual FPGA demonstration
 
 The four switches select a sample from ROM. The seven-segment display shows the prediction on the virtual EDGE board.
@@ -35,7 +49,7 @@ The four switches select a sample from ROM. The seven-segment display shows the 
 
 - **Vivado 2022.2** — Run `vivado -mode batch -source vivado/create_project.tcl` from the repository root. Open the project, add `tb/quick_demo.v` as a simulation source, select `quick_demo` as the simulation top and run for 10 µs.
 - **Virtual FPGA Lab** — Paste [EDGE_CNN.tlv](virtual/EDGE_CNN.tlv) into [Makerchip](https://www.makerchip.com/sandbox/), set `DEMO_SLOT` to 0, 1 or 2, simulate for 200 clocks and open VIZ. For the offline demo, open `virtual/EDGE_CNN_Board.html` locally.
-- **Regression** — With Python, NumPy and Icarus Verilog installed, run `python tools/test.py`.
+- **Regression** — With Icarus Verilog installed, run `python -m pip install -r tools/requirements.txt` and then `python tools/test.py`.
 
 All 16 RTL modules are in [EDGE_CNN_all.v](EDGE_CNN_all.v).
 

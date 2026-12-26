@@ -66,8 +66,9 @@ def train():
         int(np.flatnonzero(y[test_idx] == i)[0]) for i in (7, 2, 0, 9, 4, 1, 8, 5, 3, 6)
     ]
     demo += [i for i in range(len(test_idx)) if i not in demo][:6]
+    (ROOT / "build").mkdir(exist_ok=True)
     np.savez_compressed(
-        ROOT / "model/digits.npz",
+        ROOT / "build/digits.npz",
         kernel=np.rint(w.T * 64).astype("i1"),
         cb=np.rint(b * 1024).astype("i4"),
         fc=np.rint(f * 64).astype("i1"),
