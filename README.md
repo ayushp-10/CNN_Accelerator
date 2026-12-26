@@ -37,6 +37,6 @@ The four switches select a sample from ROM. The seven-segment display shows the 
 - **Virtual FPGA Lab** — Paste [EDGE_CNN.tlv](virtual/EDGE_CNN.tlv) into [Makerchip](https://www.makerchip.com/sandbox/), set `DEMO_SLOT` to 0, 1 or 2, simulate for 200 clocks and open VIZ. For the offline demo, open `virtual/EDGE_CNN_Board.html` locally.
 - **Regression** — With Python, NumPy and Icarus Verilog installed, run `python tools/test.py`.
 
-For a single-file design, use `EDGE_CNN_all.v` in place of the separate modules in `rtl/`.
+All 16 RTL modules are in [EDGE_CNN_all.v](EDGE_CNN_all.v).
 
 Digit images adapted from E. Alpaydin and C. Kaynak, [UCI Optical Recognition of Handwritten Digits](https://doi.org/10.24432/C50P49), via scikit-learn, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -5,7 +5,7 @@ if {[file exists [file join $dst edge_cnn.xpr]]} {
     error "Project exists. Open build/vivado/edge_cnn.xpr or choose another output directory."
 }
 create_project edge_cnn $dst -part $part
-add_files -norecurse [glob -directory [file join $root rtl] *.v]
+add_files -norecurse [file join $root EDGE_CNN_all.v]
 add_files -fileset constrs_1 -norecurse [file join $root vivado edge_artix7.xdc]
 set_property top edge_top [current_fileset]
 update_compile_order -fileset sources_1

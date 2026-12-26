@@ -1,28 +1,12 @@
-from pathlib import Path
 from reference import ROOT
 
 
 def create():
-    order = [
-        "parameters",
-        "window3x3",
-        "convolution",
-        "activation_pool",
-        "classifier",
-        "cnn_core",
-        "board",
-    ]
-
-    def source(name):
-        code = (ROOT / "rtl" / f"{name}.v").read_text()
-        return "\n" + code.replace("`timescale 1ns/1ps\n", "")
-
-    core = "".join(map(source, order))
+    design = (ROOT / "EDGE_CNN_all.v").read_text()
+    core = design.removeprefix("`timescale 1ns/1ps\n")
+    core = core[:core.index("module edge_top")].rstrip() + "\n"
     lab = (ROOT / "virtual/lab_template.tlv").read_text()
     (ROOT / "virtual/EDGE_CNN.tlv").write_text(lab.rstrip() + "\n" + core)
-    (ROOT / "EDGE_CNN_all.v").write_text(
-        "`timescale 1ns/1ps\n" + core + source("edge_top")
-    )
 
     build = ROOT / "build"
     build.mkdir(exist_ok=True)

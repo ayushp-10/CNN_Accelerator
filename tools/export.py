@@ -50,7 +50,10 @@ module cnn_parameters(output wire [575:0] kernels, output wire [159:0] offsets,
     text += rom("cnn_fc_rom", 7, m["fc"], 8)
     text += "\n"
     text += rom("cnn_image_rom", 4, m["images"][m["demo"]].reshape(16, 64), 5)
-    (ROOT / "rtl/parameters.v").write_text(text)
+    source = ROOT / "EDGE_CNN_all.v"
+    design = source.read_text()
+    datapath = design[design.index("module window3x3"):]
+    source.write_text(text.rstrip() + "\n\n" + datapath)
 
 
 if __name__ == "__main__":

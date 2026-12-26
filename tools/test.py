@@ -11,10 +11,9 @@ def run(*args):
 
 for script in ("bundle", "vectors"):
     run(sys.executable, f"tools/{script}.py")
-rtl = sorted(str(p.relative_to(root)) for p in (root / "rtl").glob("*.v"))
 run("iverilog", "-g2005", "-Wall", "-s", "edge_top", "-tnull", "EDGE_CNN_all.v")
 for test, files in [
-    ("core", rtl),
+    ("core", ["EDGE_CNN_all.v"]),
     ("board", ["EDGE_CNN_all.v"]),
     ("lab", ["build/lab_test_top.v"]),
 ]:
