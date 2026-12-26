@@ -1,0 +1,6 @@
+read_verilog rtl/*.v
+chparam -set DEBOUNCE_BITS 3 edge_top
+scratchpad -set xilinx_dsp.multonly 1
+synth_xilinx -family xc7 -top edge_top -flatten
+check -assert
+write_verilog -noattr -noexpr build/edge_mapped.v

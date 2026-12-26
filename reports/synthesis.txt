@@ -1,0 +1,10 @@
+Yosys 0.52 — Xilinx 7-series synthesis check
+Top module: edge_top
+Flow: yosys -s tools/synth.ys
+
+Checking module edge_top...
+Found and reported 0 problems.
+
+Mapped simulation: tools/gate.sh
+All 16 ROM slots matched the reference scores and LED outputs.
+The mapped testbench uses a 3-bit debounce counter.

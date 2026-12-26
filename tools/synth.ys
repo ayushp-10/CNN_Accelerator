@@ -1,0 +1,5 @@
+read_verilog rtl/*.v
+scratchpad -set xilinx_dsp.multonly 1
+synth_xilinx -family xc7 -top edge_top -flatten
+check -assert
+stat -tech xilinx
